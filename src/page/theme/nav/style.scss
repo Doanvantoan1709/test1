@@ -1,0 +1,257 @@
+@use "sass:map";
+
+// CSS cho main content khi sidebar cố định
+.main-content {
+  margin-left: 250px; // Tạo khoảng trống cho sidebar cố định
+  width: calc(100% - 250px); // Chiều rộng còn lại
+  min-height: 100vh; // Đảm bảo chiều cao tối thiểu
+  transition: margin-left 0.3s ease; // Hiệu ứng mượt mà
+}
+
+// Responsive cho mobile
+// @media (max-width: 768px) {
+//   .container__menu {
+//     width: 200px; // Thu nhỏ sidebar trên mobile
+//   }
+  
+//   .main-content {
+//     margin-left: 200px;
+//     width: calc(100% - 200px);
+//   }
+// }
+
+.container__menu {
+  background-color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  position: fixed; // Cố định sidebar
+  top: 0;
+  left: 0;
+  width: 250px; 
+  height: 100vh; 
+  z-index: 1000;
+  overflow-y: auto; 
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1); 
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .menu-logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    width: 200px;
+
+    .menu-logo-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      img {
+        width: 40px;
+        height: 40px;
+      }
+      span {
+        font-size: 20px;
+        font-weight: 600;
+        color: #f88c00;
+      }
+    }
+    .menu-logo-right {
+      svg {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .menu-sidebar {
+    width: 220px;
+    flex-direction: column; // dọc
+    flex: 1; // chiếm all phần còn lại giữa logo và đáy
+    display: flex;
+    background-color: #fff;
+    padding: 10px 0 20px;
+    box-sizing: border-box;
+    overflow-y: auto; // Scroll cho toàn bộ sidebar
+    overflow-x: hidden;
+    padding-right: 5px; // Tạo khoảng cho scrollbar
+    
+    // Custom scrollbar cho toàn bộ sidebar
+    &::-webkit-scrollbar {
+      width: 4px;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 2px;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 2px;
+      
+      &:hover {
+        background: #a8a8a8;
+      }
+    }
+
+    .sidebar-top {
+      flex: 1;
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+          display: flex;
+          flex-direction: column;
+          margin-bottom: 4px;
+          position: relative; // Để submenu có thể position absolute
+
+          > a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 46px;
+            padding: 0 16px;
+            border-radius: 10px;
+            gap: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            z-index: 1;
+
+            svg {
+              font-size: 20px;
+            }
+
+            .item-icon {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+            }
+
+            .icon-arrow {
+              transition: transform 0.3s ease;
+              cursor: pointer;
+
+              &.rotated {
+                transform: rotate(90deg);
+              }
+            }
+
+            &:hover {
+              background-color: #f88c001a;
+              color: #f88c00;
+            }
+
+            &.active {
+              background-color: #f88c00;
+              color: white;
+            }
+          }
+
+          .submenu {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            margin-left: 20px;
+            margin-top: 4px;
+            animation: slideDown 0.3s ease-out;
+            overflow: hidden;
+
+            li {
+              margin-bottom: 2px;
+
+              a {
+                display: flex;
+                align-items: center;
+                height: 36px;
+                padding: 0 16px;
+                border-radius: 8px;
+                text-decoration: none;
+                color: #666;
+                font-size: 12px;
+                transition: background-color 0.2s ease, color 0.2s ease;
+
+                &:hover {
+                  background-color: #f88c001a;
+                  color: #f88c00;
+                }
+
+                &.active {
+                  background-color: #f88c00;
+                  color: white;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+      margin-top: auto; // Đẩy xuống dưới cùng
+      flex-shrink: 0; // Không cho phép co lại
+
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+          margin-bottom: 4px;
+
+          > a {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            height: 46px;
+            padding: 0 16px;
+            border-radius: 10px;
+            gap: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+            text-decoration: none;
+            color: inherit;
+
+            svg {
+              font-size: 20px;
+            }
+
+            &:hover {
+              background-color: #f88c001a;
+              color: #f88c00;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Animation submenu
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+      max-height: 0;
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      max-height: 200px;
+    }
+  }
+}
+
+
+.abc{
+    background-color: #2d00f8;
+}
